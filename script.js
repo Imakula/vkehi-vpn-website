@@ -2542,6 +2542,8 @@ document.addEventListener('DOMContentLoaded', () => {
           existingOrder.telegram = tg;
           existingOrder.renewalRequestedAt = new Date().toISOString();
           saveStoredOrders(orders);
+          localStorage.removeItem('vkehi_pending_order_checkout');
+          localStorage.removeItem('vkehi_pending_order_submit');
           pushOrderToCloud(existingOrder);
 
           addNotification(
@@ -2606,6 +2608,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       orders.unshift(newOrder);
       saveStoredOrders(orders);
+      localStorage.removeItem('vkehi_pending_order_checkout');
+      localStorage.removeItem('vkehi_pending_order_submit');
 
       // Update registered users list
       if (currentUser && currentUser.email) {
