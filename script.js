@@ -21,13 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // New Year takes priority over the Christmas snow during the year transition.
     if ((month === 12 && day >= 29) || (month === 1 && day <= 2)) {
-      festival = { name: 'new-year', symbols: ['✨', '🎆', '🎇'], count: 22 };
+      festival = { name: 'new-year', symbols: ['🎆', '🎇', '✨'], count: 22 };
     } else if (month === 12 && day <= 31) {
       festival = { name: 'christmas', symbols: ['❄', '❅', '❆'], count: window.innerWidth < 768 ? 18 : 32 };
     } else if (inRange(2, 12, 15)) {
-      festival = { name: 'valentines', symbols: ['❤', '💕', '💗'], count: 18 };
+      festival = { name: 'valentines', symbols: ['❤️', '💗', '💕'], count: 18 };
     } else if (inRange(4, 12, 15)) {
-      festival = { name: 'avurudu', symbols: ['🌸', '🌼', '✨', '🪷'], count: 18 };
+      festival = { name: 'avurudu', symbols: ['🌸', '🌼', '🪷', '🌺'], count: 18 };
     }
 
     // Diwali / Deepavali follows a lunar calendar; these dates are the
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const diwali = diwaliDates[year];
     if (!festival && diwali && month === diwali[0] && Math.abs(day - diwali[1]) <= 1) {
-      festival = { name: 'diwali', symbols: ['🪔', '✨', '🪷'], count: 18 };
+      festival = { name: 'diwali', symbols: ['🪔', '✨'], count: 18 };
     }
 
     // Islamic lunar calendar: Ramadan lanterns all month; Eid lights for
@@ -58,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const hijriMonth = Number(hijriParts.find(p => p.type === 'month')?.value);
         const hijriDay = Number(hijriParts.find(p => p.type === 'day')?.value);
-        if (hijriMonth === 9) festival = { name: 'ramadan', symbols: ['🌙', '🏮', '✨'], count: 16 };
-        else if (hijriMonth === 10 && hijriDay <= 3) festival = { name: 'eid', symbols: ['🌙', '✨', '🎉'], count: 18 };
+        if (hijriMonth === 9) festival = { name: 'ramadan', symbols: ['🌙', '🏮'], count: 16 };
+        else if (hijriMonth === 10 && hijriDay <= 3) festival = { name: 'eid', symbols: ['✨', '🎉', '💫'], count: 18 };
       } catch (e) {
         // Unsupported calendar APIs simply skip the lunar festival effect.
       }
