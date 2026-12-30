@@ -5255,6 +5255,34 @@ window.handleSendAdminDirectMessage = async function() {
     setInterval(rotateTelemetryLog, 3600);
   }
 
+  // Mobile bottom navigation actions
+  const mobileBottomCart = document.getElementById('mobileBottomCart');
+  const mobileBottomAccount = document.getElementById('mobileBottomAccount');
+  if (mobileBottomCart && cartModal) {
+    mobileBottomCart.addEventListener('click', () => {
+      renderCartModal();
+      cartModal.hidden = false;
+    });
+  }
+  if (mobileBottomAccount) {
+    mobileBottomAccount.addEventListener('click', () => {
+      if (getCurrentUser()) {
+        if (dashboardModal) {
+          dashboardModal.hidden = false;
+          renderUserDashboard();
+        }
+      } else if (authModal) {
+        authModal.hidden = false;
+      }
+    });
+  }
+  document.querySelectorAll('[data-mobile-nav]').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('[data-mobile-nav]').forEach(item => item.classList.remove('is-active'));
+      link.classList.add('is-active');
+    });
+  });
+
   initSimulatorEngine();
 
 });
