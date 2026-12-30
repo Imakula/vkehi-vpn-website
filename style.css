@@ -7153,3 +7153,34 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
   html.light-mode .mobile-bottom-nav-item.is-active { color:#2563eb; }
   html.business-mode .mobile-bottom-nav { background:rgba(15,23,42,.96); }
 }
+
+
+/* Automatic Christmas snow overlay (December only; created by script.js). */
+.vkehi-christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.vkehi-snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--snow-opacity);
+  box-shadow: 0 0 5px rgba(210, 235, 255, 0.65);
+  animation: vkehi-snow-fall var(--snow-duration) var(--snow-delay) linear infinite;
+  will-change: transform;
+}
+@keyframes vkehi-snow-fall {
+  from { transform: translate3d(0, -2vh, 0); }
+  to { transform: translate3d(var(--snow-drift), 112vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vkehi-christmas-snow { display: none !important; }
+}
