@@ -7255,3 +7255,45 @@ body {
 /* Preserve the existing fixed mobile navigation and loading screen layers. */
 .mobile-bottom-nav { z-index: 9998; }
 .site-preloader { z-index: 99999; }
+
+/* Mobile layout fixes: keep page actions clear of the fixed bottom bar
+   and keep the signed-in profile badge inside the navigation card. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html {
+    scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav-drawer {
+    max-height: calc(100vh - 4.75rem - 88px - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 4.75rem - 88px - env(safe-area-inset-bottom, 0px));
+    padding-bottom: 1.25rem;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-nav-user-panel > div:first-child {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    row-gap: 0.65rem !important;
+  }
+
+  .mobile-nav-user-panel > div:first-child > div:first-child {
+    min-width: 0 !important;
+    flex: 1 1 180px;
+  }
+
+  .mobile-nav-user-panel .badge-google-verified {
+    flex: 0 0 auto;
+    max-width: 100%;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .mobile-bottom-nav {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+}
