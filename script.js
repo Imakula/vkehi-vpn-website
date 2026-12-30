@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let festival = null;
     const inRange = (m, from, to) => month === m && day >= from && day <= to;
 
-    // New Year takes priority over the Christmas snow during the year transition.
-    if ((month === 12 && day >= 29) || (month === 1 && day <= 2)) {
+    // Christmas snowfall runs through December 31. New Year effects begin January 1.
+    if (month === 12 && day <= 31) {
+      festival = { name: 'christmas', symbols: ['❄', '❅', '❆'], count: window.innerWidth < 768 ? 22 : 38 };
+    } else if (month === 1 && day <= 2) {
       festival = { name: 'new-year', symbols: ['🎆', '🎇', '✨'], count: 22 };
-    } else if (month === 12 && day <= 31) {
-      festival = { name: 'christmas', symbols: ['❄', '❅', '❆'], count: window.innerWidth < 768 ? 18 : 32 };
     } else if (inRange(2, 12, 15)) {
       festival = { name: 'valentines', symbols: ['❤️', '💗', '💕'], count: 18 };
     } else if (inRange(4, 12, 15)) {
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
       particle.className = 'vkehi-festival-particle';
       particle.textContent = festival.symbols[i % festival.symbols.length];
       particle.style.setProperty('--festival-left', (Math.random() * 100).toFixed(2) + 'vw');
-      particle.style.setProperty('--festival-size', (festival.name === 'christmas' ? 2 + Math.random() * 4 : 14 + Math.random() * 13).toFixed(1) + 'px');
+      particle.style.setProperty('--festival-size', (festival.name === 'christmas' ? 12 + Math.random() * 12 : 14 + Math.random() * 13).toFixed(1) + 'px');
       particle.style.setProperty('--festival-duration', (festival.name === 'new-year' ? 4 + Math.random() * 4 : 7 + Math.random() * 8).toFixed(2) + 's');
       particle.style.setProperty('--festival-delay', (-Math.random() * 12).toFixed(2) + 's');
       particle.style.setProperty('--festival-drift', ((Math.random() - 0.5) * 110).toFixed(1) + 'px');
