@@ -13,8 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const month = now.getMonth() + 1;
     const day = now.getDate();
     const year = now.getFullYear();
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || document.getElementById('vkehiFestivalEffects')) return;
+    if (document.getElementById('vkehiFestivalEffects')) return;
 
     let festival = null;
     const inRange = (m, from, to) => month === m && day >= from && day <= to;
