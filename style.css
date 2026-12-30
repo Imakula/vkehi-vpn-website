@@ -7238,11 +7238,6 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
   50% { transform: translate3d(var(--festival-drift), 48vh, 0) scale(1.35) rotate(120deg); }
   100% { transform: translate3d(0, 112vh, 0) scale(.8) rotate(240deg); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .vkehi-festival-effects { display: none !important; }
-}
-
-
 /* Festival particles stay behind the actual page content. */
 .vkehi-festival-effects {
   z-index: 5;
