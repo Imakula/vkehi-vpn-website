@@ -7208,12 +7208,9 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
   will-change: transform;
 }
 .vkehi-festival-christmas .vkehi-festival-particle {
-  width: var(--festival-size);
-  height: var(--festival-size);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 6px rgba(210,235,255,.8);
-  font-size: 0;
+  color: #fff;
+  font-size: var(--festival-size);
+  text-shadow: 0 0 8px rgba(220,240,255,.95), 0 0 16px rgba(190,225,255,.65);
 }
 .vkehi-festival-new-year .vkehi-festival-particle {
   animation-name: vkehi-festival-firework;
