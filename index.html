@@ -2242,5 +2242,22 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
+
+  <!-- Mobile-only bottom navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <a class="mobile-bottom-nav-item is-active" href="#home" data-mobile-nav="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    </a>
+    <a class="mobile-bottom-nav-item" href="#pricing" data-mobile-nav="shop" aria-label="Shop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-1.5 12h-15zM8 8a4 4 0 0 1 8 0"/></svg><span>Shop</span>
+    </a>
+    <button class="mobile-bottom-nav-item" type="button" id="mobileBottomCart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg><span>Cart</span>
+    </button>
+    <button class="mobile-bottom-nav-item" type="button" id="mobileBottomAccount" aria-label="Account">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account</span>
+    </button>
+  </nav>
+
 </body>
 </html>
