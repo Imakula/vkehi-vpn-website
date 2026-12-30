@@ -7252,8 +7252,9 @@ body {
   pointer-events: none;
 }
 
-/* Preserve the existing fixed mobile navigation and loading screen layers. */
-.mobile-bottom-nav { z-index: 9998; }
+/* Keep the fixed mobile navigation above page content, but below dialogs
+   and overlays (checkout modal: z-index 1000, toast: 2000). */
+.mobile-bottom-nav { z-index: 900; }
 .site-preloader { z-index: 99999; }
 
 /* Mobile layout fixes: keep page actions clear of the fixed bottom bar
@@ -7274,23 +7275,65 @@ body {
     overscroll-behavior: contain;
   }
 
+  .mobile-nav-user-panel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
   .mobile-nav-user-panel > div:first-child {
-    flex-wrap: wrap !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    row-gap: 0.65rem !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start !important;
+    justify-content: initial !important;
+    gap: 0.65rem 0.5rem !important;
+    width: 100%;
+    min-width: 0;
   }
 
   .mobile-nav-user-panel > div:first-child > div:first-child {
     min-width: 0 !important;
-    flex: 1 1 180px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .mobile-nav-user-panel .badge-google-verified {
-    flex: 0 0 auto;
+    box-sizing: border-box;
+    justify-self: end;
+    align-self: start;
+    min-width: 0;
     max-width: 100%;
-    margin-left: auto;
     white-space: nowrap;
+  }
+
+  .mobile-nav-user-panel > div:last-child {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .mobile-nav-user-panel > div:last-child .btn {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .mobile-nav-user-panel > div:last-child #btnMobileOpenDashboard {
+    flex: 1 1 150px !important;
+  }
+
+  .mobile-nav-user-panel > div:last-child #btnMobileSignOut {
+    flex: 0 1 auto;
+  }
+
+  @media (max-width: 390px) {
+    .mobile-nav-user-panel > div:first-child {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobile-nav-user-panel .badge-google-verified {
+      justify-self: start;
+    }
   }
 
   .mobile-bottom-nav {
