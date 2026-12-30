@@ -7244,3 +7244,22 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
 @media (prefers-reduced-motion: reduce) {
   .vkehi-festival-effects { display: none !important; }
 }
+
+
+/* Festival particles stay behind the actual page content. */
+.vkehi-festival-effects {
+  z-index: 5;
+}
+
+/* Keep the page's real content (including logos, text, images and buttons)
+   above the decorative particle layer without blocking clicks. */
+body > header,
+body > section,
+body > footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Preserve the existing fixed mobile navigation and loading screen layers. */
+.mobile-bottom-nav { z-index: 9998; }
+.site-preloader { z-index: 99999; }
