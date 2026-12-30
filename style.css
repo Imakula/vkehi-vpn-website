@@ -7184,3 +7184,63 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
 @media (prefers-reduced-motion: reduce) {
   .vkehi-christmas-snow { display: none !important; }
 }
+
+
+/* Automatic seasonal festival effects (PC + mobile, decorative only). */
+.vkehi-festival-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.vkehi-festival-particle {
+  position: absolute;
+  top: -34px;
+  left: var(--festival-left);
+  display: block;
+  font-size: var(--festival-size);
+  line-height: 1;
+  opacity: var(--festival-opacity);
+  text-shadow: 0 2px 12px rgba(255,255,255,.28);
+  animation: vkehi-festival-fall var(--festival-duration) var(--festival-delay) linear infinite;
+  will-change: transform;
+}
+.vkehi-festival-christmas .vkehi-festival-particle {
+  width: var(--festival-size);
+  height: var(--festival-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(210,235,255,.8);
+  font-size: 0;
+}
+.vkehi-festival-new-year .vkehi-festival-particle {
+  animation-name: vkehi-festival-firework;
+  text-shadow: 0 0 16px rgba(255,220,120,.9);
+}
+.vkehi-festival-valentines .vkehi-festival-particle {
+  text-shadow: 0 0 12px rgba(255,90,150,.65);
+}
+.vkehi-festival-ramadan .vkehi-festival-particle,
+.vkehi-festival-eid .vkehi-festival-particle {
+  text-shadow: 0 0 14px rgba(255,205,90,.8);
+}
+.vkehi-festival-diwali .vkehi-festival-particle {
+  text-shadow: 0 0 16px rgba(255,170,40,.95);
+}
+.vkehi-festival-avurudu .vkehi-festival-particle {
+  text-shadow: 0 0 12px rgba(255,180,100,.65);
+}
+@keyframes vkehi-festival-fall {
+  from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  to { transform: translate3d(var(--festival-drift), 112vh, 0) rotate(280deg); }
+}
+@keyframes vkehi-festival-firework {
+  0% { transform: translate3d(0, -5vh, 0) scale(.65) rotate(0deg); }
+  50% { transform: translate3d(var(--festival-drift), 48vh, 0) scale(1.35) rotate(120deg); }
+  100% { transform: translate3d(0, 112vh, 0) scale(.8) rotate(240deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vkehi-festival-effects { display: none !important; }
+}
