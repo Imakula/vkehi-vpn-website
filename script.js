@@ -827,8 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnMobileAdmin && adminModal) {
       btnMobileAdmin.addEventListener('click', () => {
         closeDrawer();
-        adminModal.hidden = false;
-        if (typeof renderAdminStats === 'function') renderAdminStats();
+        openAdminConsole();
       });
     }
 
@@ -3434,6 +3433,17 @@ ${(ord.status === 'approved' || ord.status === 'pending_renewal') && (ord.config
     const notifyWrapper = document.querySelector('.notify-wrapper');
     const btnOpenDashboard = document.getElementById('btnOpenDashboard');
     const mobileNavUserPanel = document.getElementById('mobileNavUserPanel');
+
+    // Show Admin entry points only for the verified master-admin Google account.
+    const adminEntryVisible = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+    [
+      document.getElementById('btnNavAdmin'),
+      document.getElementById('btnMobileNavAdmin'),
+      document.getElementById('footerAdminLink'),
+      document.getElementById('footerBottomAdminLink')
+    ].forEach((el) => {
+      if (el) el.style.display = adminEntryVisible ? (el.id === 'btnMobileNavAdmin' ? 'block' : (el.id.includes('footer') ? 'inline-flex' : 'inline-flex')) : 'none';
+    });
 
     if (user && user.email) {
       if (navAuthGroup) navAuthGroup.style.display = 'none';
