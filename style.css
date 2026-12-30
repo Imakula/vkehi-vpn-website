@@ -7238,18 +7238,18 @@ html.light-mode #dashboardModal [style*="rgba(0, 0, 0, 0.35)"] { background: rgb
   50% { transform: translate3d(var(--festival-drift), 48vh, 0) scale(1.35) rotate(120deg); }
   100% { transform: translate3d(0, 112vh, 0) scale(.8) rotate(240deg); }
 }
-/* Festival particles stay behind the actual page content. */
-.vkehi-festival-effects {
-  z-index: 5;
+/* Isolate the page's stacking order so festival effects can sit behind
+   every website layer without changing the position or layout of content. */
+body {
+  isolation: isolate;
 }
 
-/* Keep the page's real content (including logos, text, images and buttons)
-   above the decorative particle layer without blocking clicks. */
-body > header,
-body > section,
-body > footer {
-  position: relative;
-  z-index: 10;
+/* Negative stacking level keeps particles behind all normal site content,
+   including navigation, buttons, dropdowns, customer/admin dashboards and modals.
+   The isolated body keeps the effect visible above the page background. */
+.vkehi-festival-effects {
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Preserve the existing fixed mobile navigation and loading screen layers. */
