@@ -6,28 +6,81 @@
 document.addEventListener('DOMContentLoaded', () => {
   const config = window.VKEHI_CONFIG || {};
 
-  // Automatic Christmas snow: active throughout December (device-local calendar).
-  (function initSeasonalSnow() {
-    const today = new Date();
-    const isChristmasSeason = today.getMonth() === 11;
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isChristmasSeason || prefersReducedMotion || document.getElementById('vkehiChristmasSnow')) return;
+  // Automatic festival effects. Dates use the visitor's local calendar,
+  // with lunar dates evaluated in Sri Lanka time for Ramadan and Eid.
+  (function initSeasonalFestivalEffects() {
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+    const year = now.getFullYear();
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || document.getElementById('vkehiFestivalEffects')) return;
 
+    let festival = null;
+    const inRange = (m, from, to) => month === m && day >= from && day <= to;
+
+    // New Year takes priority over the Christmas snow during the year transition.
+    if ((month === 12 && day >= 29) || (month === 1 && day <= 2)) {
+      festival = { name: 'new-year', symbols: ['✨', '🎆', '🎇'], count: 22 };
+    } else if (month === 12 && day <= 31) {
+      festival = { name: 'christmas', symbols: ['❄', '❅', '❆'], count: window.innerWidth < 768 ? 18 : 32 };
+    } else if (inRange(2, 12, 15)) {
+      festival = { name: 'valentines', symbols: ['❤', '💕', '💗'], count: 18 };
+    } else if (inRange(4, 12, 15)) {
+      festival = { name: 'avurudu', symbols: ['🌸', '🌼', '✨', '🪷'], count: 18 };
+    }
+
+    // Diwali / Deepavali follows a lunar calendar; these dates are the
+    // published main-day calendar dates (local observance can vary by a day).
+    const diwaliDates = {
+      2026: [11, 8], 2027: [10, 29], 2028: [10, 17], 2029: [11, 5],
+      2030: [10, 26], 2031: [11, 14], 2032: [11, 2], 2033: [10, 22],
+      2034: [11, 10], 2035: [10, 30]
+    };
+    const diwali = diwaliDates[year];
+    if (!festival && diwali && month === diwali[0] && Math.abs(day - diwali[1]) <= 1) {
+      festival = { name: 'diwali', symbols: ['🪔', '✨', '🪷'], count: 18 };
+    }
+
+    // Islamic lunar calendar: Ramadan lanterns all month; Eid lights for
+    // the first three days of Shawwal. Use Umm al-Qura where supported.
+    if (!festival) {
+      try {
+        let hijriParts;
+        try {
+          hijriParts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+            timeZone: 'Asia/Colombo', month: 'numeric', day: 'numeric'
+          }).formatToParts(now);
+        } catch (e) {
+          hijriParts = new Intl.DateTimeFormat('en-u-ca-islamic', {
+            timeZone: 'Asia/Colombo', month: 'numeric', day: 'numeric'
+          }).formatToParts(now);
+        }
+        const hijriMonth = Number(hijriParts.find(p => p.type === 'month')?.value);
+        const hijriDay = Number(hijriParts.find(p => p.type === 'day')?.value);
+        if (hijriMonth === 9) festival = { name: 'ramadan', symbols: ['🌙', '🏮', '✨'], count: 16 };
+        else if (hijriMonth === 10 && hijriDay <= 3) festival = { name: 'eid', symbols: ['🌙', '✨', '🎉'], count: 18 };
+      } catch (e) {
+        // Unsupported calendar APIs simply skip the lunar festival effect.
+      }
+    }
+
+    if (!festival) return;
     const layer = document.createElement('div');
-    layer.id = 'vkehiChristmasSnow';
-    layer.className = 'vkehi-christmas-snow';
+    layer.id = 'vkehiFestivalEffects';
+    layer.className = 'vkehi-festival-effects vkehi-festival-' + festival.name;
     layer.setAttribute('aria-hidden', 'true');
-    const flakeCount = window.innerWidth < 768 ? 18 : 32;
-    for (let i = 0; i < flakeCount; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'vkehi-snowflake';
-      flake.style.setProperty('--snow-left', (Math.random() * 100).toFixed(2) + 'vw');
-      flake.style.setProperty('--snow-size', (2 + Math.random() * 4).toFixed(1) + 'px');
-      flake.style.setProperty('--snow-duration', (7 + Math.random() * 9).toFixed(2) + 's');
-      flake.style.setProperty('--snow-delay', (-Math.random() * 16).toFixed(2) + 's');
-      flake.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 100).toFixed(1) + 'px');
-      flake.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.55).toFixed(2));
-      layer.appendChild(flake);
+    for (let i = 0; i < festival.count; i++) {
+      const particle = document.createElement('span');
+      particle.className = 'vkehi-festival-particle';
+      particle.textContent = festival.symbols[i % festival.symbols.length];
+      particle.style.setProperty('--festival-left', (Math.random() * 100).toFixed(2) + 'vw');
+      particle.style.setProperty('--festival-size', (festival.name === 'christmas' ? 2 + Math.random() * 4 : 14 + Math.random() * 13).toFixed(1) + 'px');
+      particle.style.setProperty('--festival-duration', (festival.name === 'new-year' ? 4 + Math.random() * 4 : 7 + Math.random() * 8).toFixed(2) + 's');
+      particle.style.setProperty('--festival-delay', (-Math.random() * 12).toFixed(2) + 's');
+      particle.style.setProperty('--festival-drift', ((Math.random() - 0.5) * 110).toFixed(1) + 'px');
+      particle.style.setProperty('--festival-opacity', (0.45 + Math.random() * 0.5).toFixed(2));
+      layer.appendChild(particle);
     }
     document.body.appendChild(layer);
   })();
