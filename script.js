@@ -6,6 +6,32 @@
 document.addEventListener('DOMContentLoaded', () => {
   const config = window.VKEHI_CONFIG || {};
 
+  // Automatic Christmas snow: active throughout December (device-local calendar).
+  (function initSeasonalSnow() {
+    const today = new Date();
+    const isChristmasSeason = today.getMonth() === 11;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isChristmasSeason || prefersReducedMotion || document.getElementById('vkehiChristmasSnow')) return;
+
+    const layer = document.createElement('div');
+    layer.id = 'vkehiChristmasSnow';
+    layer.className = 'vkehi-christmas-snow';
+    layer.setAttribute('aria-hidden', 'true');
+    const flakeCount = window.innerWidth < 768 ? 18 : 32;
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'vkehi-snowflake';
+      flake.style.setProperty('--snow-left', (Math.random() * 100).toFixed(2) + 'vw');
+      flake.style.setProperty('--snow-size', (2 + Math.random() * 4).toFixed(1) + 'px');
+      flake.style.setProperty('--snow-duration', (7 + Math.random() * 9).toFixed(2) + 's');
+      flake.style.setProperty('--snow-delay', (-Math.random() * 16).toFixed(2) + 's');
+      flake.style.setProperty('--snow-drift', ((Math.random() - 0.5) * 100).toFixed(1) + 'px');
+      flake.style.setProperty('--snow-opacity', (0.35 + Math.random() * 0.55).toFixed(2));
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  })();
+
   // ==========================================================================
   // -1. Cyber Matrix Luxury Preloader Controller
   // ==========================================================================
