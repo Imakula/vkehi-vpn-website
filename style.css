@@ -2591,7 +2591,7 @@ html.light-mode .toggle-pill-btn.active .flag-icon {
 
 .footer-top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
   gap: 3.5rem;
   margin-bottom: 4rem;
 }
