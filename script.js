@@ -1829,15 +1829,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.startPlanCheckout = function(planId) {
+    // Browsing plans and preparing checkout are available without signing in.
     const user = getCurrentUser();
-    if (!user || !user.email) {
-      window.pendingCheckoutPlanId = planId;
-      showToast('Please sign in with your Google account to order this VPN package.');
-      const authModal = document.getElementById('authModal');
-      if (authModal) authModal.hidden = false;
-      return;
-    }
-
     const plan = plansData.find(p => p.id === planId) || plansData[1];
     currentOrderState.planId = planId;
     currentOrderState.planObj = plan;
@@ -1857,7 +1850,7 @@ document.addEventListener('DOMContentLoaded', () => {
         isp: currentOrderState.selectedPackage?.name || 'Dialog Zoom 724',
         price: price,
         status: 'in_cart',
-        userEmail: user.email,
+        userEmail: user?.email || null,
         date: new Date().toISOString()
       }));
       updateCartBadge();
@@ -2517,7 +2510,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const currentUser = getCurrentUser();
       if (!currentUser || !currentUser.email) {
-        showToast('⚠️ Karunakarala order eka danna kalin account ekata Sign In wenna!');
+        // Preserve the complete checkout while Google OAuth redirects away and back.
+        try {
+          localStorage.setItem('vkehi_pending_order_checkout', JSON.stringify({
+            orderState: currentOrderState,
+            whatsapp: wa,
+            telegram: tg,
+            receiptDataUrl: currentOrderState.receiptDataUrl,
+            termsAccepted: currentOrderState.termsAccepted
+          }));
+          localStorage.setItem('vkehi_pending_order_submit', '1');
+        } catch (e) {
+          showToast('Could not save your checkout. Please try again.');
+          return;
+        }
+        showToast('Please sign in with Google to place your order.');
         const authModal = document.getElementById('authModal');
         if (authModal) authModal.hidden = false;
         return;
@@ -2660,6 +2667,42 @@ document.addEventListener('DOMContentLoaded', () => {
       renderUserDashboard();
     });
   }
+
+  // Restore a guest checkout after returning from Google OAuth.
+  (function restorePendingOrderCheckout() {
+    let saved;
+    try {
+      const raw = localStorage.getItem('vkehi_pending_order_checkout');
+      if (!raw) return;
+      saved = JSON.parse(raw);
+    } catch (e) {
+      console.warn('Could not restore pending checkout:', e);
+      return;
+    }
+    if (!saved || !saved.orderState) return;
+
+    currentOrderState = { ...currentOrderState, ...saved.orderState };
+    currentOrderState.receiptDataUrl = saved.receiptDataUrl || currentOrderState.receiptDataUrl || null;
+    currentOrderState.termsAccepted = !!saved.termsAccepted;
+
+    const waField = document.getElementById('orderWhatsapp');
+    const tgField = document.getElementById('orderTelegram');
+    if (waField) waField.value = saved.whatsapp || '';
+    if (tgField) tgField.value = saved.telegram || '';
+
+    const receiptPreview = document.getElementById('receiptPreview');
+    if (receiptPreview && currentOrderState.receiptDataUrl) {
+      receiptPreview.src = currentOrderState.receiptDataUrl;
+      receiptPreview.style.display = 'block';
+    }
+    const termsRow = document.getElementById('termsAgreementRow');
+    if (termsRow) termsRow.classList.toggle('checked', currentOrderState.termsAccepted);
+
+    goToStep(3);
+    if (checkoutModal) checkoutModal.hidden = false;
+    document.body.classList.add('modal-open');
+    validateStep3();
+  })();
 
   const btnCloseSuccessModal = document.getElementById('btnCloseSuccessModal');
   if (btnCloseSuccessModal) {
@@ -5004,7 +5047,13 @@ window.handleSendAdminDirectMessage = async function() {
     }
 
     showToast('Signed in successfully as ' + cleanEmail);
-    if (window.pendingCheckoutPlanId) {
+    if (localStorage.getItem('vkehi_pending_order_submit') === '1') {
+      localStorage.removeItem('vkehi_pending_order_submit');
+      setTimeout(() => {
+        const submitButton = document.getElementById('btnSubmitOrder');
+        if (submitButton) submitButton.click();
+      }, 450);
+    } else if (window.pendingCheckoutPlanId) {
       const planId = window.pendingCheckoutPlanId;
       window.pendingCheckoutPlanId = null;
       window.startPlanCheckout(planId);
