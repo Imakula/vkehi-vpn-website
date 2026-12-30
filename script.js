@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Update Year
   const yearEl = document.getElementById('currentYear');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = '2027';
 
   // Wire Footer Links
   const waFooter = document.getElementById('footerWhatsappLink');
